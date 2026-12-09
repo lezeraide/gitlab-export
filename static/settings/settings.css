@@ -1,0 +1,31 @@
+#main-container {
+
+    section {
+        padding: 5px 0;
+        border-top: dashed 1px black;
+        border-bottom: dashed 1px black;
+
+        text-align: center;
+    }
+
+    h5 {
+        margin: 0;
+        margin-bottom: 5px;
+    }
+
+    #save-button {
+        color: white;
+
+        background: #ad1c1c;
+        background: linear-gradient(90deg, rgba(173, 28, 28, 1) 0%, rgba(232, 176, 79, 1) 39%, rgba(230, 213, 60, 1) 50%, rgba(196, 142, 47, 1) 61%, rgba(173, 28, 28, 1) 100%);       
+        
+        background-position: 0;
+        background-size: 200% 100%;
+
+        animation-name: fade;
+        animation-duration: 2s;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+    }
+
+}

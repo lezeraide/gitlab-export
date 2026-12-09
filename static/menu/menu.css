@@ -1,4 +1,38 @@
-html,
-body {
+#main-container {
+    
+    #content-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px 0;
+    
+        #export-issue {
+            color: white;
+
+            background: #7c8486;
+            background: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 39%, rgba(237, 221, 83, 1) 50%, rgba(87, 199, 133, 1) 61%, rgba(42, 123, 155, 1) 100%);
+            
+            background-position: 0;
+            background-size: 200% 100%;
+
+            animation-name: fade;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+        }
+
+        #not-on-gitlab-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            text-align: center;
+        }
+    }
+
+    #errors {
+        color: rgb(165, 5, 5);
+        font-weight: 800;
+    }
 
 }

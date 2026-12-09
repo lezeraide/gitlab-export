@@ -2,22 +2,10 @@ import browser from "webextension-polyfill";
 import { Fetcher } from "./service/fetcher.js";
 import { Formatter } from "./service/formatter.js";
 import { Writer } from "./service/writer.js";
+import { ErrorType } from "./utils/enum.js";
 
 const formatter = new Formatter();
 const writer = new Writer();
-
-interface PageContext {
-    url: string;
-    projectId: string | undefined;
-}
-
-// La popup n'a pas accès à la page : on exécute un script dans l'onglet actif pour récupérer son URL et le projectId.
-async function getPageContext(): Promise<PageContext> {
-    const [result] = await browser.tabs.executeScript({
-        code: `({ url: location.href, projectId: document.body.dataset.projectId })`
-    });
-    return result as PageContext;
-}
 
 function downloadJson(json: string, filename = "data.json") {
     const blob = new Blob([json], { type: "application/json" });
@@ -41,15 +29,28 @@ function downloadJson(json: string, filename = "data.json") {
     });
 }
 
-async function exportIssue() {
-    const { url, projectId } = await getPageContext();
-    const fetcher = new Fetcher(url, projectId);
+function hasFetchFailed(response: any): boolean {
+    const status = response["status"] as number;
+    return !status || Math.round(status / 100) !== 2;
+}
+
+export async function exportIssue(origin: string, url: string, projectId: string | undefined) {
+    const fetcher = new Fetcher(origin, url, projectId);
 
     const [issueResponse, issueNotesResponse, issueMergeRequestsResponse] = await Promise.all([
         fetcher.getIssue(),
         fetcher.getIssueNotes(),
         fetcher.getIssueMergeRequests()
     ]);
+
+    const fetchErrors = [];
+    if (hasFetchFailed(issueResponse)) { fetchErrors.push("Error when fetching issue."); }
+    if (hasFetchFailed(issueNotesResponse)) { fetchErrors.push("Error when fetching issue notes."); }
+    if (hasFetchFailed(issueMergeRequestsResponse)) { fetchErrors.push("Error when fetching issue merge requests."); }
+
+    if (fetchErrors.length !== 0) {
+        throw new Error(ErrorType.FETCH_ERROR, { cause: fetchErrors });
+    }
 
     const notes = await issueNotesResponse.json();
     const formattedNotes = formatter.formatIssueNotes(notes);
@@ -64,5 +65,3 @@ async function exportIssue() {
 
     downloadJson(issueJson, `issue#${formattedIssue.getIid()}.json`);
 }
-
-document.querySelector("#export-issue")?.addEventListener("click", exportIssue);

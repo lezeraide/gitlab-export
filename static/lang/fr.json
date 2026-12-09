@@ -1,0 +1,16 @@
+{
+  "menu": {
+    "settings-link": "Paramètres",
+    "export-issue-button": "Exporter ticket",
+    "impass": "L'extension s'appelle <span class='flashingRed'>GITLAB</span>-export.."
+  },
+  "settings": {
+    "quit-link": "⬅ Quitter",
+    "sections": {
+      "month-employee": {
+        "title": "Employé du mois"
+      }
+    },
+    "save-button": "Enregistrer"
+  }
+}

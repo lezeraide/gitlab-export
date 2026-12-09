@@ -1,5 +1,5 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Gitlab-Export",
   "version": "1.0",
 
@@ -9,11 +9,13 @@
     "48": "icons/icon-48.svg"
   },
 
-  "permissions": ["activeTab", "*://gitlab.com/*", "downloads"],
+  "permissions": ["activeTab", "scripting", "storage", "downloads"],
 
-  "browser_action": {
+  "optional_host_permissions": ["https://*/*"],
+
+  "action": {
     "default_icon": "icons/icon-48.svg",
-    "default_title": "Coucou",
+    "default_title": "Gitlab export",
     "default_popup": "menu/menu.html"
   }
 }

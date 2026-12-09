@@ -2,14 +2,20 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <link rel="stylesheet" href="../css/global.css" />
     <link rel="stylesheet" href="menu.css" />
   </head>
 
   <body>
-    <button id="export-issue" class="action">
-      Exporter ticket
-    </button>
+    <div id="main-container">
+      <div id="content-container">
+        <a id="settings-link" href="../settings/settings.html" data-i18n="menu.settings-link"></a>
+        <button id="export-issue" class="validation-button" data-i18n="menu.export-issue-button"></button>
+      </div>
 
-    <script type="module" src="../export.js"></script>
+      <div id="errors"></div>
+    </div>
+
+    <script type="module" src="../main.js"></script>
   </body>
 </html>
